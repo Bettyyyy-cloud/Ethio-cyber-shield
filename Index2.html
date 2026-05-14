@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ETHIOCYBER SHIELD — Secure Our Digital Ethiopia</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --green: #006400;
+      --yellow: #FDD835;
+      --red: #DA121A;
+      --dark: #0a0f1c;
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.7;
+      color: #333;
+      background: #0a0f1c;
+      overflow-x: hidden;
+    }
+    
+    header {
+      background: rgba(0, 100, 0, 0.98);
+      color: white;
+      padding: 1.2rem 5%;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .logo {
+      font-size: 2.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0, 80, 0, 0.85), rgba(218, 18, 26, 0.85)),
+                  url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(45deg, rgba(253,216,53,0.15), rgba(253,216,53,0.15) 30px, transparent 30px, transparent 60px);
+      animation: scan 8s linear infinite;
+    }
+    
+    @keyframes scan {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(100%); }
+    }
+    
+    .hero-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 5%;
+      z-index: 2;
+      animation: fadeInUp 1.5s ease;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .profile-pic {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 8px solid var(--yellow);
+      margin: 20px auto 15px;
+      display: block;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.6);
+      object-fit: cover;
+      transition: all 0.6s;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .profile-pic:hover {
+      transform: scale(1.12) rotate(8deg);
+      border-color: white;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .name {
+      font-size: 2rem;
+      color: var(--yellow);
+      margin-bottom: 8px;
+      font-weight: 700;
+      text-shadow: 0 0 15px rgba(253, 216, 53, 0.8);
+    }
+    
+    .hero h1 {
+      font-size: clamp(2.8rem, 8vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 10px;
+      text-shadow: 0 8px 30px rgba(0,0,0,0.8);
+    }
+    
+    .subtitle {
+      font-size: clamp(1.3rem, 4.5vw, 1.9rem);
+      margin-bottom: 2.5rem;
+      font-weight: 600;
+    }
+    
+    .btn {
+      background: var(--yellow);
+      color: #000;
+      padding: 18px 55px;
+      border-radius: 50px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-block;
+      margin: 12px 10px;
+      font-size: 1.3rem;
+      box-shadow: 0 10px 30px rgba(253,216,53,0.6);
+      transition: all 0.4s;
+      animation: glow 2s infinite alternate;
+    }
+    
+    @keyframes glow {
+      from { box-shadow: 0 10px 30px rgba(253,216,53,0.6); }
+      to { box-shadow: 0 15px 40px rgba(253,216,53,0.9); }
+    }
+    
+    .btn:hover {
+      transform: translateY(-10px) scale(1.1);
+    }
+    
+    .btn-red {
+      background: var(--red);
+      color: white;
+    }
+    
+    section {
+      padding: 110px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    h2 {
+      font-size: clamp(2.6rem, 6vw, 3.6rem);
+      text-align: center;
+      margin-bottom: 3.5rem;
+      color: var(--yellow);
+      position: relative;
+    }
+    
+    h2:after {
+      content: '';
+      width: 100px;
+      height: 5px;
+      background: var(--yellow);
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 10px;
+    }
+    
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.2rem;
+    }
+    
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      transition: all 0.5s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-25px) scale(1.05);
+      box-shadow: 0 30px 70px rgba(253, 216, 53, 0.3);
+    }
+    
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: 0.6s;
+    }
+    
+    .card:hover img {
+      transform: scale(1.12);
+    }
+    
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 6rem 5% 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">🇪🇹 ETHIOCYBER SHIELD</div>
+      <div>
+        <a href="#threats" style="color:white;margin:0 15px;text-decoration:none;font-weight:600;">Threats</a>
+        <a href="#solution" style="color:white;margin:0 15px;text-decoration:none;font-weight:600;">Solution</a>
+        <a href="#impact" style="color:white;margin:0 15px;text-decoration:none;font-weight:600;">Impact</a>
+        <a href="#contact" style="color:white;margin:0 15px;text-decoration:none;font-weight:600;">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <!-- REPLACE WITH YOUR PHOTO URL -->
+      <img src="https://via.placeholder.com/200" alt="Bethelhem Habtamu" class="profile-pic">
+      
+      <div class="name">Bethelhem Habtamu</div>
+      <h1>ETHIOCYBER SHIELD</h1>
+      <p class="subtitle">Defending Ethiopia in the Digital Age 🔥</p>
+      
+      <a href="#solution" class="btn">Explore the Mission</a>
+      <a href="#contact" class="btn btn-red">Join the Movement</a>
+    </div>
+  </section>
+
+  <section id="threats" style="background:#fff;color:#333;">
+    <h2>The Growing Cyber Threat in Ethiopia</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="https://picsum.photos/id/201/800/500" alt="Person Being Scammed">
+        <div style="padding:1.8rem;">
+          <h3>😟 Innocent Victims</h3>
+          <p>Thousands lose money daily to SMS scams, fake calls & malicious apps.</p>
+        </div>
+      </div>
+      
+      <div class="card">
+        <img src="https://picsum.photos/id/180/800/500" alt="Black Hat Hacker">
+        <div style="padding:1.8rem;">
+          <h3>🖤 Black Hat Operators</h3>
+          <p>Malicious hackers using phishing, SIM swapping & malware.</p>
+        </div>
+      </div>
+      
+      <div class="card">
+        <img src="https://picsum.photos/id/1015/800/500" alt="White Hat Ethical Hacker">
+        <div style="padding:1.8rem;">
+          <h3>🤍 White Hat Defenders</h3>
+          <p>Ethical hackers protecting our digital nation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solution" style="background: linear-gradient(135deg, #001a00, #003300); color:white;">
+    <h2>Our Powerful Solution</h2>
+    <div class="card-grid">
+      <div class="card" style="background:rgba(255,255,255,0.1);color:white;border:1px solid var(--yellow);">
+        <div style="padding:2rem;">
+          <h3>1. Awareness Campaign</h3>
+          <p>Teaching people how to spot and stop scams.</p>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.1);color:white;border:1px solid var(--yellow);">
+        <div style="padding:2rem;">
+          <h3>2. Ethical Hacking Training</h3>
+          <p>Hands-on skills with Kali Linux & modern tools.</p>
+        </div>
+      </div>
+      <div class="card" style="background:rgba(255,255,255,0.1);color:white;border:1px solid var(--yellow);">
+        <div style="padding:2rem;">
+          <h3>3. Digital Defense Army</h3>
+          <p>Building a youth movement to protect Ethiopia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact" style="background:#fff;">
+    <h2>Our Vision for Ethiopia</h2>
+    <div class="card-grid">
+      <div class="card">
+        <img src="https://picsum.photos/id/866/800/500" alt="Youth">
+        <div style="padding:1.8rem;">
+          <h3>Empowered Youth</h3>
+          <p>Skilled digital defenders for the future.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/id/1016/800/500" alt="Shield">
+        <div style="padding:1.8rem;">
+          <h3>Safer Ethiopia</h3>
+          <p>Strong digital nation with reduced cybercrime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2 style="color:var(--yellow);">Let's Build a Secure Digital Ethiopia Together</h2>
+    <p style="font-size:1.5rem; max-width:800px; margin:2rem auto;">
+      Created by <strong>Bethelhem Habtamu</strong><br>
+      Haddis Alemayehu Secondary Special Boarding School Student
+    </p>
+    <p style="font-size:1.7rem; margin:2.5rem 0;">
+      <strong>Email:</strong> 
+      <a href="mailto:Bethelhemhabtamu675100@gmail.com" style="color:var(--yellow);">
+        Bethelhemhabtamu675100@gmail.com
+      </a>
+    </p>
+    <p style="margin-top:3rem; font-size:1.4rem;">
+      🇪🇹 One Nation • One Digital Shield 🇪🇹
+    </p>
+  </footer>
+
+</body>
+</html>
